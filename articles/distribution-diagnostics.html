@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">EnvStats</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">4.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">4.0.1</span>
       </span>
     </div>
 
@@ -1353,8 +1353,7 @@ and
 are mean and standard deviation of the data values. The p-value is
 computed from the modified statistic
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo>+</mo><mn>0.75</mn><mi>/</mi><mi>n</mi><mo>+</mo><mn>2.25</mn><mi>/</mi><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z = A (1.0 + 0.75/n + 2.25/n^2)</annotation></semantics></math>
-according to Table 4.9 in Stephens
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1986</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1986a)</annotation></semantics></math>.</p>
+according to Table 4.9 in Stephens [(1986a)].</p>
 </li>
 <li>
 <p><strong>Cramer-von Mises Goodness-of-Fit Test</strong>
@@ -1385,8 +1384,7 @@ and
 are mean and standard deviation of the data values. The p-value is
 computed from the modified statistic
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mn>1.0</mn><mo>+</mo><mn>0.75</mn><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z = W (1.0 + 0.75/n)</annotation></semantics></math>
-according to Table 4.9 in Stephens
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1986</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1986a)</annotation></semantics></math>.</p>
+according to Table 4.9 in Stephens [(1986a)].</p>
 </li>
 <li>
 <p><strong>Lilliefors Goodness-of-Fit Test</strong>
@@ -1590,8 +1588,7 @@ regard p-values with caution when expected cell counts are
 small.</p>
 </li>
 <li>
-<p><strong>Wilk-Shapiro Goodness-of-Fit Test for Uniform
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0, 1</annotation></semantics></math>
+<p><strong>Wilk-Shapiro Goodness-of-Fit Test for Uniform [0, 1]
 Distribution</strong> (<code>test="ws"</code>).</p>
 <p>Wilk and Shapiro (1968) suggested this test in the context of jointly
 testing several independent samples for normality simultaneously. If
@@ -1603,13 +1600,10 @@ independent samples, then under the null hypothesis that all
 samples come from a normal distribution, the p-values are a random
 sample of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
-observations from a Uniform
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0,1</annotation></semantics></math>
-distribution, that is a Uniform distribution with minimum 0 and maximum
-1. Wilk and Shapiro (1968) suggested two different methods for testing
-whether the p-values come from a Uniform
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0, 1</annotation></semantics></math>
-distribution:</p>
+observations from a Uniform [0,1] distribution, that is a Uniform
+distribution with minimum 0 and maximum 1. Wilk and Shapiro (1968)
+suggested two different methods for testing whether the p-values come
+from a Uniform [0, 1] distribution:</p>
 <ul>
 <li>
 <p><em>Test Based on Normal Scores.</em> Under the null hypothesis,
@@ -1638,8 +1632,7 @@ interested in the alternative hypothesis that some of the
 independent samples did not come from a normal distribution and hence
 would be associated with smaller p-values than expected under the null
 hypothesis, which translates to the alternative that the cdf for the
-distribution of the p-values is greater than the cdf of a Uniform
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0, 1</annotation></semantics></math>
+distribution of the p-values is greater than the cdf of a Uniform [0, 1]
 distribution (<code>alternative="greater"</code>). In terms of the test
 statistic
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
@@ -1648,9 +1641,8 @@ this alternative hypothesis would tend to make
 smaller than expected, so the p-value is given by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Phi(G)</annotation></semantics></math>.
 For the one-sided lower alternative that the cdf for the distribution of
-p-values is less than the cdf for a Uniform
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0, 1</annotation></semantics></math>
-distribution, the p-value is given by</p>
+p-values is less than the cdf for a Uniform [0, 1] distribution, the
+p-value is given by</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>68</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
 p = 1 - \Phi(G) \;\;\;\;\;\; (68)
 </annotation></semantics></math></p>
@@ -1685,8 +1677,7 @@ alternative hypothesis that some of the
 independent samples did not come from a normal distribution and hence
 would be associated with smaller p-values than expected under the null
 hypothesis, which translates to the alternative that the cdf for the
-distribution of the p-values is greater than the cdf of a Uniform
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0, 1</annotation></semantics></math>
+distribution of the p-values is greater than the cdf of a Uniform [0, 1]
 distribution (<code>alternative="greater"</code>). In terms of the test
 statistic
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>,
@@ -1702,8 +1693,7 @@ denotes the cumulative distribution function of the chi-square
 distribution with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>
 degrees of freedom. For the one-sided lower alternative that the cdf for
-the distribution of p-values is less than the cdf for a Uniform
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0, 1</annotation></semantics></math>
+the distribution of p-values is less than the cdf for a Uniform [0, 1]
 distribution, the p-value is given by</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msub><mi>F</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>72</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
 p = F_{2n}(C) \;\;\;\;\;\; (72)

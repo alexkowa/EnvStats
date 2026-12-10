@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">EnvStats</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">4.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">4.0.1</span>
       </span>
     </div>
 
@@ -1855,13 +1855,10 @@ were known exactly, the actual confidence level associated with a
 prediction limit will usually not be exactly equal to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">(1-\alpha)100\%</annotation></semantics></math>.
 For example, for the Poisson distribution with parameter
-<code>lambda=2</code>, the interval
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0, 4</annotation></semantics></math>
-contains 94.7% of this distribution and the interval
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0,5</annotation></semantics></math>
-contains 98.3% of this distribution. Thus, no interval can contain
-exactly 95% of this distribution, so it is impossible to construct an
-exact 95% prediction interval for the next
+<code>lambda=2</code>, the interval [0, 4] contains 94.7% of this
+distribution and the interval [0,5] contains 98.3% of this distribution.
+Thus, no interval can contain exactly 95% of this distribution, so it is
+impossible to construct an exact 95% prediction interval for the next
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math>
 observation for a Poisson distribution with parameter
 <code>lambda=2</code>.</p>
@@ -1999,9 +1996,8 @@ and <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html
 <a href="../reference/ebinom.html"><code>ebinom</code></a>), Nelson
 (1982, p. 203) states that exact two-sided
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">(1-\alpha)100\%</annotation></semantics></math>
-prediction limits
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>P</mi><mi>L</mi><mo>,</mo><mi>U</mi><mi>P</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">LPL, UPL</annotation></semantics></math>
-are the closest integer solutions to the following equations:</p>
+prediction limits [LPL, UPL] are the closest integer solutions to the
+following equations:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>m</mi><mrow><mi>L</mi><mi>P</mi><mi>L</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mi>n</mi><mi>X</mi></mfrac><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>L</mi><mi>P</mi><mi>L</mi><mo>+</mo><mn>2</mn><mo>,</mo><mn>2</mn><mi>X</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
 \frac{m}{LPL + 1} = \frac{n}{X} F(2 LPL + 2, 2X, 1 - \alpha/2) \;\;\;\;\;\; (8)
 </annotation></semantics></math></p>
