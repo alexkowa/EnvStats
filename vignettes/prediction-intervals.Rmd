@@ -2,6 +2,8 @@
 title: "Prediction intervals for environmental monitoring"
 output:
   rmarkdown::html_vignette:
+    self_contained: true
+    math_method: mathml
     toc: true
     toc_depth: 2
 vignette: >
@@ -635,7 +637,7 @@ then the number of prediction intervals that actually contain the future observa
 
 If, on the other hand, only one baseline sample is taken and only one prediction interval for $k=1$ future observation is computed, then the number of future observations out of a total of $N$ future observations that will be contained in that one prediction interval is a binomial random variable with parameters `size=`$N$ and `prob=`$(1-\alpha^*)100\%$, where $\alpha^*$ depends on the true population parameters and the computed bounds of the prediction interval.
 
-Because of the discrete nature of the [Poisson distribution](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html), even if the true mean of the distribution $\lambda$ were known exactly, the actual confidence level associated with a prediction limit will usually not be exactly equal to $(1-\alpha)100\%$. For example, for the Poisson distribution with parameter `lambda=2`, the interval \[0, 4\] contains 94.7% of this distribution and the interval \[0,5\] contains 98.3% of this distribution. Thus, no interval can contain exactly 95% of this distribution, so it is impossible to construct an exact 95% prediction interval for the next $k=1$ observation for a Poisson distribution with parameter `lambda=2`.
+Because of the discrete nature of the [Poisson distribution](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html), even if the true mean of the distribution $\lambda$ were known exactly, the actual confidence level associated with a prediction limit will usually not be exactly equal to $(1-\alpha)100\%$. For example, for the Poisson distribution with parameter `lambda=2`, the interval [0, 4] contains 94.7% of this distribution and the interval [0,5] contains 98.3% of this distribution. Thus, no interval can contain exactly 95% of this distribution, so it is impossible to construct an exact 95% prediction interval for the next $k=1$ observation for a Poisson distribution with parameter `lambda=2`.
 
 **The Form of a Poisson Prediction Interval**  
 Let $\underline{x} = x_1, x_2, \ldots, x_n$ denote a vector of $n$ observations from a [Poisson distribution](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html) with parameter `lambda=`$\lambda$. Also, let $X$ denote the sum of these $n$ random variables, i.e.,
@@ -689,7 +691,7 @@ The derivation of the constant $K$ is explained below.
 **Conditional Distribution** (`method="conditional"`)  
 Nelson (1970) derives a prediction interval for the case $k=1$ based on the conditional distribution of $Y$ given $X+Y$. He notes that the conditional distribution of $Y$ given the quantity $X+Y=w$ is [binomial](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html) with parameters `size=`$w$ and `prob=`$[m\lambda^{*} / (m\lambda^{*} + n\lambda)]$ (Johnson et al., 1992, p.161). When $k=1$, the prediction limits are computed as those most extreme values of $Y$ that still yield a non-significant test of the hypothesis $H_0: \lambda^{*} = \lambda$, which for the conditional distribution of $Y$ is equivalent to the hypothesis $H_0$: `prob=[m /(m + n)]`.
 
-Using the relationship between the [binomial](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html) and [F-distribution](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html) (see the explanation of exact confidence intervals in the help file for [`ebinom`](../help/ebinom)), Nelson (1982, p. 203) states that exact two-sided $(1-\alpha)100\%$ prediction limits \[LPL, UPL\] are the closest integer solutions to the following equations:
+Using the relationship between the [binomial](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html) and [F-distribution](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html) (see the explanation of exact confidence intervals in the help file for [`ebinom`](../help/ebinom)), Nelson (1982, p. 203) states that exact two-sided $(1-\alpha)100\%$ prediction limits [LPL, UPL] are the closest integer solutions to the following equations:
 
 $$
 \frac{m}{LPL + 1} = \frac{n}{X} F(2 LPL + 2, 2X, 1 - \alpha/2) \;\;\;\;\;\; (8)

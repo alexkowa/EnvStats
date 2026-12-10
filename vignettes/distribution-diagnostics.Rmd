@@ -2,6 +2,8 @@
 title: "Distribution diagnostics, transformations, and probability plots"
 output:
   rmarkdown::html_vignette:
+    self_contained: true
+    math_method: mathml
     toc: true
     toc_depth: 2
 vignette: >
@@ -634,7 +636,7 @@ Help topic: [`gofTest`](../help/gofTest).
   A = -n - \frac{1}{n} \sum_{i=1}^n [2i - 1][ln(p_{(i)}) + ln(1 - p_{(n-i+1)})]
   $$
 
-  where $p_{(i)} = \Phi([x_{(i)} - \bar{x}]/s)$. Here, $\Phi$ is the cumulative distribution function of the standard normal distribution, and $\bar{x}$ and $s$ are mean and standard deviation of the data values. The p-value is computed from the modified statistic $Z = A (1.0 + 0.75/n + 2.25/n^2)$ according to Table 4.9 in Stephens \[(1986a)\].
+  where $p_{(i)} = \Phi([x_{(i)} - \bar{x}]/s)$. Here, $\Phi$ is the cumulative distribution function of the standard normal distribution, and $\bar{x}$ and $s$ are mean and standard deviation of the data values. The p-value is computed from the modified statistic $Z = A (1.0 + 0.75/n + 2.25/n^2)$ according to Table 4.9 in Stephens [(1986a)].
 
 - **Cramer-von Mises Goodness-of-Fit Test** (`test="cvm"`).
 
@@ -648,7 +650,7 @@ Help topic: [`gofTest`](../help/gofTest).
   W = \frac{1}{12n} + \sum_{i=1}^n \left(p_{(i)} - \frac{2i-1}{2n}\right)^2
   $$
 
-  where $p_{(i)} = \Phi([x_{(i)} - \bar{x}]/s)$. Here, $\Phi$ is the cumulative distribution function of the standard normal distribution, and $\bar{x}$ and $s$ are mean and standard deviation of the data values. The p-value is computed from the modified statistic $Z = W (1.0 + 0.75/n)$ according to Table 4.9 in Stephens \[(1986a)\].
+  where $p_{(i)} = \Phi([x_{(i)} - \bar{x}]/s)$. Here, $\Phi$ is the cumulative distribution function of the standard normal distribution, and $\bar{x}$ and $s$ are mean and standard deviation of the data values. The p-value is computed from the modified statistic $Z = W (1.0 + 0.75/n)$ according to Table 4.9 in Stephens [(1986a)].
 
 - **Lilliefors Goodness-of-Fit Test** (`test="lillie"`).
 
@@ -759,9 +761,9 @@ Help topic: [`gofTest`](../help/gofTest).
 
   The distribution theory of chi-square statistics is a large sample theory. The expected cell counts are assumed to be at least moderately large. As a rule of thumb, each should be at least 5. Although authors have found this rule to be conservative (especially when the class probabilities are not too different from each other), the user should regard p-values with caution when expected cell counts are small.
 
-- **Wilk-Shapiro Goodness-of-Fit Test for Uniform \[0, 1\] Distribution** (`test="ws"`).
+- **Wilk-Shapiro Goodness-of-Fit Test for Uniform [0, 1] Distribution** (`test="ws"`).
 
-  Wilk and Shapiro (1968) suggested this test in the context of jointly testing several independent samples for normality simultaneously. If $p_1, p_2, \ldots, p_n$ denote the p-values associated with the test for normality of $n$ independent samples, then under the null hypothesis that all $n$ samples come from a normal distribution, the p-values are a random sample of $n$ observations from a Uniform \[0,1\] distribution, that is a Uniform distribution with minimum 0 and maximum 1. Wilk and Shapiro (1968) suggested two different methods for testing whether the p-values come from a Uniform \[0, 1\] distribution:
+  Wilk and Shapiro (1968) suggested this test in the context of jointly testing several independent samples for normality simultaneously. If $p_1, p_2, \ldots, p_n$ denote the p-values associated with the test for normality of $n$ independent samples, then under the null hypothesis that all $n$ samples come from a normal distribution, the p-values are a random sample of $n$ observations from a Uniform [0,1] distribution, that is a Uniform distribution with minimum 0 and maximum 1. Wilk and Shapiro (1968) suggested two different methods for testing whether the p-values come from a Uniform [0, 1] distribution:
 
   - *Test Based on Normal Scores.* Under the null hypothesis, the normal scores
 
@@ -781,7 +783,7 @@ Help topic: [`gofTest`](../help/gofTest).
     G = \frac{1}{\sqrt{n}} \, \sum^n_{1}{G_i} \;\;\;\;\;\; (67)
     $$
 
-    has a standard normal distribution. Wilk and Shapiro (1968) were interested in the alternative hypothesis that some of the $n$ independent samples did not come from a normal distribution and hence would be associated with smaller p-values than expected under the null hypothesis, which translates to the alternative that the cdf for the distribution of the p-values is greater than the cdf of a Uniform \[0, 1\] distribution (`alternative="greater"`). In terms of the test statistic $G$, this alternative hypothesis would tend to make $G$ smaller than expected, so the p-value is given by $\Phi(G)$. For the one-sided lower alternative that the cdf for the distribution of p-values is less than the cdf for a Uniform \[0, 1\] distribution, the p-value is given by
+    has a standard normal distribution. Wilk and Shapiro (1968) were interested in the alternative hypothesis that some of the $n$ independent samples did not come from a normal distribution and hence would be associated with smaller p-values than expected under the null hypothesis, which translates to the alternative that the cdf for the distribution of the p-values is greater than the cdf of a Uniform [0, 1] distribution (`alternative="greater"`). In terms of the test statistic $G$, this alternative hypothesis would tend to make $G$ smaller than expected, so the p-value is given by $\Phi(G)$. For the one-sided lower alternative that the cdf for the distribution of p-values is less than the cdf for a Uniform [0, 1] distribution, the p-value is given by
 
     $$
     p = 1 - \Phi(G) \;\;\;\;\;\; (68)
@@ -807,13 +809,13 @@ Help topic: [`gofTest`](../help/gofTest).
     C = \sum^n_{1}{C_i} \;\;\;\;\;\; (70)
     $$
 
-    has a chi-square distribution with $2n$ degrees of freedom. Wilk and Shapiro (1968) were interested in the alternative hypothesis that some of the $n$ independent samples did not come from a normal distribution and hence would be associated with smaller p-values than expected under the null hypothesis, which translates to the alternative that the cdf for the distribution of the p-values is greater than the cdf of a Uniform \[0, 1\] distribution (`alternative="greater"`). In terms of the test statistic $C$, this alternative hypothesis would tend to make $C$ larger than expected, so the p-value is given by
+    has a chi-square distribution with $2n$ degrees of freedom. Wilk and Shapiro (1968) were interested in the alternative hypothesis that some of the $n$ independent samples did not come from a normal distribution and hence would be associated with smaller p-values than expected under the null hypothesis, which translates to the alternative that the cdf for the distribution of the p-values is greater than the cdf of a Uniform [0, 1] distribution (`alternative="greater"`). In terms of the test statistic $C$, this alternative hypothesis would tend to make $C$ larger than expected, so the p-value is given by
 
     $$
     p = 1 - F_{2n}(C) \;\;\;\;\;\; (71)
     $$
 
-    where $F_2n$ denotes the cumulative distribution function of the chi-square distribution with $2n$ degrees of freedom. For the one-sided lower alternative that the cdf for the distribution of p-values is less than the cdf for a Uniform \[0, 1\] distribution, the p-value is given by
+    where $F_2n$ denotes the cumulative distribution function of the chi-square distribution with $2n$ degrees of freedom. For the one-sided lower alternative that the cdf for the distribution of p-values is less than the cdf for a Uniform [0, 1] distribution, the p-value is given by
 
     $$
     p = F_{2n}(C) \;\;\;\;\;\; (72)

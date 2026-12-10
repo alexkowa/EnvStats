@@ -2,6 +2,8 @@
 title: "Nonparametric estimation and two-sample tests"
 output:
   rmarkdown::html_vignette:
+    self_contained: true
+    math_method: mathml
     toc: true
     toc_depth: 2
 vignette: >
@@ -191,7 +193,7 @@ This section explains how the mean $\mu$, standard deviation $\sigma$, and stand
 It can be shown that the mean of a positive-valued distribution is equal to the area under the survival curve (Klein and Moeschberger, 2003, p.33):
 
 $$
-\mu = \int_0^\inftydt = \int_0^\infty S(t) dt \;\;\;\;\;\; (2)
+\mu = \int_0^\infty [1 - F(t)]\,dt = \int_0^\infty S(t)\,dt \;\;\;\;\;\; (2)
 $$
 
 where $F(t)$ denotes the cumulative distribution function evaluated at $t$ and $S(t) = 1 - F(t)$ denotes the survival function evaluated at $t$. When the Kaplan-Meier estimator is used to construct the survival function, you can use the area under this curve to estimate the mean of the distribution, and the estimator can be as efficient or more efficient than parametric estimators of the mean (Meier, 2004; Helsel, 2012; Lee and Wang, 2003). Let $\hat{F}(t)$ denote the Kaplan-Meier estimator of the empirical cumulative distribution function (ecdf) evaluated at $t$, and let $\hat{S}(t) = 1 - \hat{F}(t)$ denote the estimated survival function evaluated at $t$. (See the help files for [`ecdfPlotCensored`](../help/ecdfPlotCensored) and [`qqPlotCensored`](../help/qqPlotCensored) for an explanation of how the Kaplan-Meier estimator of the ecdf is computed.)
@@ -1277,7 +1279,7 @@ For a one-sided upper alternative (Equation (3)), the p-value is computed as the
 
 For this simple example, the one-sided upper, one-sided lower, and two-sided p-values are 0.9, 0.2 and 0.4, respectively.
 
-**Note:** Because of the nature of machine arithmetic and how the permutation distribution is computed, a one-sided upper p-value is computed as the proportion of times that the differences of the means (or medians) in the permutation distribution are greater than or equal to \[the observed difference in means (or medians) - a small tolerance value\], where the tolerance value is determined by the argument `tol`. Similarly, a one-sided lower p-value is computed as the proportion of times that the differences in the means (or medians) in the permutation distribution are less than or equal to \[the observed difference in the means (or medians) + a small tolerance value\]. Finally, a two-sided p-value is computed as the proportion of times the absolute values of the differences in the means (or medians) in the permutation distribution are greater than or equal to \[the absolute value of the observed difference in the means (or medians) - a small tolerance value\].
+**Note:** Because of the nature of machine arithmetic and how the permutation distribution is computed, a one-sided upper p-value is computed as the proportion of times that the differences of the means (or medians) in the permutation distribution are greater than or equal to [the observed difference in means (or medians) - a small tolerance value], where the tolerance value is determined by the argument `tol`. Similarly, a one-sided lower p-value is computed as the proportion of times that the differences in the means (or medians) in the permutation distribution are less than or equal to [the observed difference in the means (or medians) + a small tolerance value]. Finally, a two-sided p-value is computed as the proportion of times the absolute values of the differences in the means (or medians) in the permutation distribution are greater than or equal to [the absolute value of the observed difference in the means (or medians) - a small tolerance value].
 
 In this simple example, we assumed the hypothesized differences in the means under the null hypothesis was $\delta_0 = 0$. If we had hypothesized a different value for $\delta_0$, then we would have had to subtract this value from each of the observations in Group 1 before permuting the group assignments to compute the permutation distribution of the differences of the means. As in the case of the [one-sample permutation test](../help/oneSamplePermutationTest), if the sample sizes for the groups become too large to compute all possible permutations of the group assignments, the permutation test can still be performed by sampling from the permutation distribution and comparing the observed difference in locations to the sampled permutation distribution of the difference in locations.
 
