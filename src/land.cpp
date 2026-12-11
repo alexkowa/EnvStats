@@ -27,7 +27,6 @@
 namespace land {
 namespace {
 
-constexpr double PI     = 3.14159265358979323846;
 constexpr double HALFPI = 1.57079632679489661923;
 const double     NaN    = std::numeric_limits<double>::quiet_NaN();
 
