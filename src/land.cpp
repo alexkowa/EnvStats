@@ -27,8 +27,19 @@
 namespace land {
 namespace {
 
-constexpr double HALFPI = 1.57079632679489661923;
-const double     NaN    = std::numeric_limits<double>::quiet_NaN();
+// pi, written with more digits than a double can hold and narrowed at compile
+// time: the long double literal is rounded once, by the compiler, to the
+// correctly rounded double 0x1.921fb54442d18p+1.  Halving is exact in binary,
+// so HALFPI inherits that correctness and needs no literal of its own.  The
+// assertions are the reason not to trust a hand-typed second constant: 17
+// significant digits is the least that names a double exactly, and 15 digits
+// ("3.14159265358979") lands 7 ulp low instead of a compile error.
+constexpr double PI     = static_cast<double>(3.141592653589793238462643383279502884L);
+constexpr double HALFPI = PI / 2.0;
+static_assert(PI == 0x1.921fb54442d18p+1, "PI is not the correctly rounded double");
+static_assert(HALFPI == 0x1.921fb54442d18p+0, "HALFPI is not pi/2 as a double");
+
+const double NaN = std::numeric_limits<double>::quiet_NaN();
 
 // Theta is kept this far inside +-pi/2.  The integrand there is O(EDGE^(2k+1))
 // relative to the peak, so the excluded tail is below 1e-28 for every k >= 1/2
