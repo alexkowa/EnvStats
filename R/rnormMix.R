@@ -34,9 +34,9 @@ function (n, mean1 = 0, sd1 = 1, mean2 = 0, sd2 = 1, p.mix = 0.5)
         n1 <- sum(index)
         n2 <- n.no.na - n1
         if (n1 > 0)
-            r.no.na[index == 1] <- rnorm(n1, mean1, sd1)
+            r.no.na[index == 1] <- rnorm(n1, mean1[index == 1], sd1[index == 1])
         if (n2 > 0)
-            r.no.na[index == 0] <- rnorm(n2, mean2, sd2)
+            r.no.na[index == 0] <- rnorm(n2, mean2[index == 0], sd2[index == 0])
         r[!na.index] <- r.no.na
         return(r)
     }

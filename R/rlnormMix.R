@@ -35,9 +35,9 @@ function (n, meanlog1 = 0, sdlog1 = 1, meanlog2 = 0, sdlog2 = 1,
         n1 <- sum(index)
         n2 <- n.no.na - n1
         if (n1 > 0)
-            r.no.na[index == 1] <- rlnorm(n1, meanlog1, sdlog1)
+            r.no.na[index == 1] <- rlnorm(n1, meanlog1[index == 1], sdlog1[index == 1])
         if (n2 > 0)
-            r.no.na[index == 0] <- rlnorm(n2, meanlog2, sdlog2)
+            r.no.na[index == 0] <- rlnorm(n2, meanlog2[index == 0], sdlog2[index == 0])
         r[!na.index] <- r.no.na
         return(r)
     }

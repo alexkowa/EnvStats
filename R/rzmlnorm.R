@@ -34,7 +34,7 @@ function (n, meanlog = 0, sdlog = 1, p.zero = 0.5)
         n2 <- n.no.na - n1
         r.no.na[index == 1] <- 0
         if (n2 > 0)
-            r.no.na[index == 0] <- rlnorm(n2, meanlog, sdlog)
+            r.no.na[index == 0] <- rlnorm(n2, meanlog[index == 0], sdlog[index == 0])
         r[!na.index] <- r.no.na
         return(r)
     }
