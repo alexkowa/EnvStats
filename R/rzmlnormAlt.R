@@ -34,7 +34,7 @@ function (n, mean = exp(1/2), cv = sqrt(exp(1) - 1), p.zero = 0.5)
         n2 <- n.no.na - n1
         r.no.na[index == 1] <- 0
         if (n2 > 0)
-            r.no.na[index == 0] <- rlnormAlt(n2, mean, cv)
+            r.no.na[index == 0] <- rlnormAlt(n2, mean[index == 0], cv[index == 0])
         r[!na.index] <- r.no.na
         return(r)
     }

@@ -35,9 +35,9 @@ function (n, mean1 = exp(1/2), cv1 = sqrt(exp(1) - 1), mean2 = exp(1/2),
         n1 <- sum(index)
         n2 <- n.no.na - n1
         if (n1 > 0)
-            r.no.na[index == 1] <- rlnormAlt(n1, mean1, cv1)
+            r.no.na[index == 1] <- rlnormAlt(n1, mean1[index == 1], cv1[index == 1])
         if (n2 > 0)
-            r.no.na[index == 0] <- rlnormAlt(n2, mean2, cv2)
+            r.no.na[index == 0] <- rlnormAlt(n2, mean2[index == 0], cv2[index == 0])
         r[!na.index] <- r.no.na
         return(r)
     }
