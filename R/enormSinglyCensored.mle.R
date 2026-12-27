@@ -51,7 +51,7 @@ function (x, censored, N, T1, n.cen, censoring.side, ci, ci.method = "profile.li
         mu.11 <- con * (phi.22/denom)
         mu.12 <- con * (phi.12/denom)
         mu.22 <- con * (phi.11/denom)
-        con <- (sdhat^2)/En
+        con <- (sdhat^2)/N
         var.muhat <- con * mu.11
         var.sdhat <- con * mu.22
         cov.muhat.sdhat <- con * mu.12
