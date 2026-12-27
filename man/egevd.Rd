@@ -323,8 +323,8 @@ Estimate the location, scale and shape parameters of a
   #
   #Confidence Level:                90%
   #
-  #Confidence Interval:             LCL = 1.225249
-  #                                 UCL = 2.003677
+  #Confidence Interval:             LCL = 1.188972
+  #                                 UCL = 2.039955
 
   #----------
 
