@@ -325,8 +325,8 @@
 #'   #
 #'   #Confidence Level:                90%
 #'   #
-#'   #Confidence Interval:             LCL = 1.225249
-#'   #                                 UCL = 2.003677
+#'   #Confidence Interval:             LCL = 1.188972
+#'   #                                 UCL = 2.039955
 #'
 #'   #----------
 #'
@@ -559,9 +559,9 @@ function (x, method = "mle", pwme.method = "unbiased", tsoe.method = "med",
                   h11 <- pQ.loc/scale
                   h21 <- (pP.loc + pQ.loc)/sts
                   h22 <- -g.scale/scale + (pP.scale + pQ.scale)/sts
-                  h31 <- (pR.loc + scale * h21)/shape
-                  h32 <- (pR.scale - g.scale + scale * h22)/shape
-                  h33 <- (pR.shape - g.shape + scale * h32)/shape
+                  h31 <- (pR.loc - scale * h21)/shape
+                  h32 <- (pR.scale - g.scale - scale * h22)/shape
+                  h33 <- (pR.shape - g.shape - scale * h32)/shape
                   list(gradient = c(g.location, g.scale, g.shape), 
                     hessian = c(h11, h21, h22, h31, h32, h33))
                 }
